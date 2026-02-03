@@ -1,14 +1,26 @@
 function injectResizerMenu() {
-  const toolbar = document.querySelector('.action-buttons');
-  
+  // 1. Busca ESPECIFICAMENTE o painel de código (evita o extended-response-panel do texto)
+  const codePanel = document.querySelector('code-immersive-panel');
+
+  // 2. Verificação de segurança:
+  // - Se não tem painel de código, sai.
+  // - Se tem painel, mas não tem o componente 'web-preview' (ex: é python ou apenas texto), sai.
+  if (!codePanel || !codePanel.querySelector('web-preview')) {
+    return;
+  }
+
+  // 3. Busca a barra de botões APENAS dentro deste painel de código validado
+  const toolbar = codePanel.querySelector('.action-buttons');
+
+  // Se não achou a toolbar ou se o botão já existe, não faz nada
   if (!toolbar || document.getElementById('gemini-resizer-btn')) return;
 
   const btnContainer = document.createElement('div');
   btnContainer.id = 'gemini-resizer-btn';
   btnContainer.className = 'resizer-wrapper';
-  
+
   btnContainer.innerHTML = `
-    <button class="resizer-main-button" type="button">
+    <button class="resizer-main-button" type="button" title="Ajustar Resolução">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
         <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -27,71 +39,72 @@ function injectResizerMenu() {
     </div>
   `;
 
+  // Insere no início da toolbar
   toolbar.prepend(btnContainer);
 
+  // Adiciona os eventos de clique
   btnContainer.querySelectorAll('.resizer-item').forEach(item => {
     item.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
       const width = item.getAttribute('data-w');
-      console.log("Tentando redimensionar para:", width); // Log para debug
       applyResize(width);
     });
   });
 }
 
 function applyResize(targetWidth) {
-  // O Gemini pode ter múltiplos iframes ou trocar o seletor. 
-  // Vamos buscar o iframe que está dentro do container de preview.
-  const previewFrame = document.querySelector('canvas-preview iframe') || 
-                       document.querySelector('.preview-container iframe') ||
-                       document.querySelector('iframe'); 
+  // Busca o iframe especificamente dentro do preview web
+  const previewFrame = document.querySelector('web-preview iframe');
 
-  if (!previewFrame) {
-    console.error("Iframe não encontrado! Verifique se a aba 'Prévia' está ativa.");
-    return;
-  }
+  if (!previewFrame) return;
 
-  const container = previewFrame.closest('.preview-container') || previewFrame.parentElement;
+  // Busca o container pai para calcular limites
+  // No seu HTML, o pai direto do iframe é uma div genérica dentro de 'web-preview .container'
+  const container = previewFrame.parentElement;
   const availableWidth = container.offsetWidth;
-  
-  // Forçamos o estilo com !important via JavaScript para vencer o CSS do Gemini
+
+  // Função auxiliar para forçar estilos com !important
   const setStyle = (el, prop, val) => el.style.setProperty(prop, val, 'important');
 
   setStyle(previewFrame, 'transition', 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)');
   setStyle(previewFrame, 'transform-origin', 'top left');
 
   if (targetWidth.includes('%')) {
-    // Reset
+    // RESET
     setStyle(previewFrame, 'width', '100%');
     setStyle(previewFrame, 'height', '100%');
     setStyle(previewFrame, 'transform', 'scale(1)');
     setStyle(container, 'overflow', 'auto');
     container.style.removeProperty('height');
   } else {
+    // RESIZE
     const widthNum = parseInt(targetWidth);
     setStyle(previewFrame, 'width', widthNum + 'px');
 
     if (widthNum > availableWidth) {
+      // ZOOM OUT (SCALE DOWN)
       const scale = availableWidth / widthNum;
       setStyle(previewFrame, 'transform', `scale(${scale})`);
-      
+
       const compensationHeight = (100 / scale);
       setStyle(previewFrame, 'height', compensationHeight + '%');
-      setStyle(container, 'overflow', 'hidden'); 
+      setStyle(container, 'overflow', 'hidden');
     } else {
+      // NORMAL SIZE
       setStyle(previewFrame, 'transform', 'scale(1)');
       setStyle(previewFrame, 'height', '100%');
       setStyle(container, 'overflow', 'auto');
-      // Centraliza se for menor que o espaço disponível
       setStyle(previewFrame, 'margin', '0 auto');
       setStyle(previewFrame, 'display', 'block');
     }
   }
 }
 
-// Observer para reinjetar o botão caso o Angular reconstrua o cabeçalho
+// O MutationObserver continua essencial para detectar quando você troca de chat
+// ou quando o Gemini renderiza a resposta.
 const observer = new MutationObserver(() => injectResizerMenu());
 observer.observe(document.body, { childList: true, subtree: true });
 
+// Chamada inicial
 injectResizerMenu();
