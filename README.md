@@ -18,42 +18,27 @@
 
 Uma extensão para **Google Chrome** projetada para desenvolvedores que utilizam o **Gemini Canvas** para criar aplicações web. Esta ferramenta adiciona controles nativos de responsividade diretamente na interface do Gemini, permitindo testar layouts em diferentes breakpoints sem sair da página.
 
-> 💡 **Ideal para:** Desenvolvedores React, projetos Vite, e qualquer aplicação que use Tailwind CSS
+> 💡 **Ideal para:** Desenvolvedores que querem testar layouts responsivos diretamente no Gemini Canvas
+
+---
+
+## 🎬 Demonstração
+
+<div align="center">
+
+![Demonstração do Gemini Canvas Resizer](.github/assets/gemini-canvas-resize.gif)
+
+*Teste diferentes resoluções com um clique e veja seu layout se adaptar em tempo real*
+
+</div>
 
 ---
 
 ## ✨ Funcionalidades
 
-<table>
-<tr>
-<td width="50%">
-
-### 🎯 Integração Nativa
-Adiciona um menu de resoluções diretamente na barra de ferramentas do Gemini, ao lado do botão de console.
-
-</td>
-<td width="50%">
-
-### 📱 Breakpoints Tailwind
-Atalhos rápidos para as resoluções mais comuns no desenvolvimento com React.
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 🔍 Auto-Zoom Inteligente
-Ajusta automaticamente o zoom (scale) do iframe para que resoluções grandes caibam na sua tela atual.
-
-</td>
-<td width="50%">
-
-### ⚡ Reset Rápido
-Retorna ao layout original 100% com um único clique.
-
-</td>
-</tr>
-</table>
+- **📱 Breakpoints Tailwind:** Atalhos rápidos para as resoluções mais comuns no desenvolvimento com React
+- **🔍 Auto-Zoom Inteligente:** Ajusta automaticamente o zoom (scale) do iframe para que resoluções grandes caibam na sua tela atual
+- **⚡ Reset Rápido:** Retorna ao layout original 100% com um único clique
 
 ### 📐 Resoluções Disponíveis
 
