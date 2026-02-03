@@ -1,57 +1,159 @@
-Gemini Canvas Resizer
-Uma extensão para Google Chrome projetada para desenvolvedores que utilizam o Gemini Canvas para criar aplicações web, como o seu projeto de calculadora de anúncios ou o FrotaApp. Esta ferramenta adiciona controles nativos de responsividade diretamente na interface do Gemini, permitindo testar layouts em diferentes breakpoints sem sair da página.
+<div align="center">
 
-✨ Funcionalidades
-Integração Nativa: Adiciona um menu de resoluções diretamente na barra de ferramentas do Gemini, ao lado do botão de console.
+<img src="icon48.png" alt="Gemini Canvas Resizer Logo" width="80" height="80">
 
-Breakpoints Tailwind: Atalhos rápidos para as resoluções que você utiliza no desenvolvimento com React:
+# Gemini Canvas Resizer
 
-Phone: 375px
+### Teste layouts responsivos diretamente no Gemini Canvas
 
-Tablet (md): 768px
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.google.com/chrome/)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-green?style=for-the-badge)](https://developer.chrome.com/docs/extensions/mv3/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-Laptop (lg): 1024px
+</div>
 
-Desktop (xl): 1280px
+---
 
-Wide (2xl): 1536px
+## 📖 Sobre o Projeto
 
-Auto-Zoom Inteligente: Ajusta automaticamente o zoom (scale) do iframe para que resoluções grandes caibam na sua tela atual, garantindo que o layout ative os breakpoints corretos do Tailwind.
+Uma extensão para **Google Chrome** projetada para desenvolvedores que utilizam o **Gemini Canvas** para criar aplicações web. Esta ferramenta adiciona controles nativos de responsividade diretamente na interface do Gemini, permitindo testar layouts em diferentes breakpoints sem sair da página.
 
-Reset Rápido: Retorna ao layout original 100% com um clique.
+> 💡 **Ideal para:** Desenvolvedores React, projetos Vite, e qualquer aplicação que use Tailwind CSS
 
-🚀 Como Instalar (Modo Desenvolvedor)
-Como esta ferramenta foi feita para auxiliar o seu workflow de desenvolvimento em React e Vite, você pode instalá-la localmente:
+---
 
-Faça o download ou clone este repositório.
+## ✨ Funcionalidades
 
-Abra o Google Chrome e acesse chrome://extensions/.
+<table>
+<tr>
+<td width="50%">
 
-No canto superior direito, ative a chave Modo do desenvolvedor.
+### 🎯 Integração Nativa
+Adiciona um menu de resoluções diretamente na barra de ferramentas do Gemini, ao lado do botão de console.
 
-Clique no botão Carregar sem compactação.
+</td>
+<td width="50%">
 
-Selecione a pasta onde você salvou os arquivos deste projeto (incluindo o icon48.png e icon128.png).
+### 📱 Breakpoints Tailwind
+Atalhos rápidos para as resoluções mais comuns no desenvolvimento com React.
 
-Abra o Gemini e a interface de redimensionamento aparecerá automaticamente no Canvas.
+</td>
+</tr>
+<tr>
+<td width="50%">
 
-🛠️ Tecnologias Utilizadas
-JavaScript (ES6+): Lógica de manipulação de DOM e injeção de scripts.
+### 🔍 Auto-Zoom Inteligente
+Ajusta automaticamente o zoom (scale) do iframe para que resoluções grandes caibam na sua tela atual.
 
-CSS3 Puro: Estilização do menu com efeito de vidro (Glassmorphism) e transições suaves.
+</td>
+<td width="50%">
 
-Chrome Extension API (Manifest V3): Estrutura moderna para extensões de navegador.
+### ⚡ Reset Rápido
+Retorna ao layout original 100% com um único clique.
 
-📂 Estrutura do Projeto
-manifest.json: Configurações e permissões da extensão.
+</td>
+</tr>
+</table>
 
-content.js: Script principal que injeta o menu e gerencia o redimensionamento.
+### 📐 Resoluções Disponíveis
 
-inject.css: Estilos visuais integrados à interface do Gemini.
+| Dispositivo | Breakpoint | Largura |
+|-------------|------------|---------|
+| 📱 Phone | `default` | 375px |
+| 📱 Tablet | `md` | 768px |
+| 💻 Laptop | `lg` | 1024px |
+| 🖥️ Desktop | `xl` | 1280px |
+| 🖥️ Wide | `2xl` | 1536px |
 
-icon48.png & icon128.png: Ícones da extensão (visíveis no navegador e na loja).
+---
 
-README.md: Documentação do projeto.
+## 🚀 Instalação
 
-📝 Licença
-Distribuído sob a licença MIT.
+### Modo Desenvolvedor
+
+1. **Clone o repositório**
+   ```bash
+   git clone https://github.com/seu-usuario/gemini-canvas-resizer.git
+   cd gemini-canvas-resizer
+   ```
+
+2. **Abra o Chrome Extensions**
+   - Navegue até `chrome://extensions/`
+   - Ou acesse via Menu → Mais ferramentas → Extensões
+
+3. **Ative o Modo Desenvolvedor**
+   - No canto superior direito, ative a chave **"Modo do desenvolvedor"**
+
+4. **Carregue a extensão**
+   - Clique em **"Carregar sem compactação"**
+   - Selecione a pasta do projeto
+
+5. **Pronto!** 🎉
+   - Abra o [Gemini](https://gemini.google.com) e a interface de redimensionamento aparecerá automaticamente no Canvas
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+<div align="center">
+
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-Glassmorphism-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Chrome](https://img.shields.io/badge/Chrome_API-Manifest_V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
+
+</div>
+
+- **JavaScript (ES6+):** Lógica de manipulação de DOM e injeção de scripts
+- **CSS3 Puro:** Estilização com efeito de vidro (Glassmorphism) e transições suaves
+- **Chrome Extension API (Manifest V3):** Estrutura moderna para extensões de navegador
+
+---
+
+## 📂 Estrutura do Projeto
+
+```
+gemini-canvas-resizer/
+├── 📄 manifest.json       # Configurações e permissões da extensão
+├── 📜 content.js          # Script principal de injeção e redimensionamento
+├── 🎨 inject.css          # Estilos visuais integrados ao Gemini
+├── 🖼️ icon48.png          # Ícone 48x48px
+├── 🖼️ icon128.png         # Ícone 128x128px
+└── 📖 README.md           # Documentação do projeto
+```
+
+---
+
+## 💡 Casos de Uso
+
+- ✅ Testar responsividade de aplicações React desenvolvidas no Gemini Canvas
+- ✅ Validar breakpoints do Tailwind CSS em tempo real
+- ✅ Desenvolver layouts mobile-first sem ferramentas externas
+- ✅ Acelerar o workflow de desenvolvimento front-end
+
+---
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Sinta-se à vontade para:
+
+1. Fazer um fork do projeto
+2. Criar uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abrir um Pull Request
+
+---
+
+## 📝 Licença
+
+Distribuído sob a licença **MIT**. Veja `LICENSE` para mais informações.
+
+---
+
+<div align="center">
+
+**Feito com ❤️ para desenvolvedores que usam Gemini Canvas**
+
+⭐ Se este projeto foi útil, considere dar uma estrela!
+
+</div>
