@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Canvas Resizer Pro",
+  "version": "1.3",
+  "description": "Ferramenta de design responsivo para o Gemini Canvas",
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Resizer Ativo"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "css": ["inject.css"],
+      "run_at": "document_end"
+    }
+  ]
+}

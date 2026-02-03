@@ -1,0 +1,69 @@
+.resizer-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: 4px;
+}
+
+.resizer-main-button {
+  background: transparent;
+  border: none;
+  color: #c4c7c5; /* Cor cinza padrão do Gemini */
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.resizer-main-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.resizer-chevron {
+  font-size: 8px;
+  margin-left: 2px;
+}
+
+.resizer-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #1e1f20; /* Cor de fundo do menu do Gemini */
+  border: 1px solid #444746;
+  border-radius: 8px;
+  padding: 4px 0;
+  min-width: 170px;
+  z-index: 10000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.resizer-wrapper:hover .resizer-dropdown {
+  display: block;
+}
+
+.resizer-item {
+  color: #e3e3e3;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+}
+
+.resizer-item:hover {
+  background: #333537;
+}
+
+.resizer-divider {
+  height: 1px;
+  background: #444746;
+  margin: 4px 0;
+}
+
+.resizer-reset {
+  color: #8ab4f8; /* Azul Google para destaque */
+}
